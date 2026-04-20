@@ -1,0 +1,31 @@
+{
+  "name": "YandexMusic",
+  "version": "5.90.0",
+  "description": "Desktop client package with track replacement mod tooling",
+  "author": "Yandex Music <music@support.yandex.ru>",
+  "homepage": "https://music.yandex.ru/download/",
+  "main": "./index.js",
+  "scripts": {
+    "zapic:install": "npm --prefix zapicoff-site install && npm --prefix zapicoff-site/web install",
+    "zapic:dev": "npm --prefix zapicoff-site run dev",
+    "zapic:web:dev": "npm --prefix zapicoff-site run dev:web",
+    "zapic:web:build": "npm --prefix zapicoff-site run build:web",
+    "zapic:migrate": "npm --prefix zapicoff-site run migrate",
+    "mod:install": "node scripts/mod-cli.js install",
+    "mod:uninstall": "node scripts/mod-cli.js uninstall",
+    "mod:status": "node scripts/mod-cli.js status",
+    "mod:guardian": "node scripts/mod-cli.js guardian"
+  },
+  "dependencies": {
+    "@electron/asar": "^4.1.0",
+    "@formatjs/icu-messageformat-parser": "~2.11.3",
+    "electron-log": "~5.4.3",
+    "electron-store": "~8.2.0",
+    "electron-updater": "~6.6.2",
+    "intl-messageformat": "~10.7.17",
+    "node-cron": "~4.2.1",
+    "resedit": "^3.0.2",
+    "semver": "~7.7.3",
+    "uuid": "~13.0.0"
+  }
+}

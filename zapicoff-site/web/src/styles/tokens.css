@@ -1,0 +1,106 @@
+:root {
+  /* Underground Neon palette */
+  --bg: #0A0A0B;
+  --bg-raised: #0E0E12;
+  --surface: #111114;
+  --elevated: #1A1A1F;
+  --border: #242429;
+  --border-strong: #31313a;
+  --text: #F5F5F7;
+  --muted: #8A8A93;
+  --faint: #5a5a63;
+  --brand: #C6FF3D;
+  --brand-strong: #A7E820;
+  --brand-glow: rgba(198, 255, 61, 0.28);
+  --accent: #FF2E63;
+  --accent-glow: rgba(255, 46, 99, 0.25);
+  --success: #3DFFB0;
+  --warning: #FFC53D;
+  --danger: #FF2E63;
+
+  /* Glass (liquid refraction) */
+  --glass-bg: rgba(17, 17, 20, 0.72);
+  --glass-bg-strong: rgba(17, 17, 20, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+  /* Typography */
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 40px;
+  --radius-full: 9999px;
+
+  /* Elevation — tinted to brand hue, not flat black */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.45);
+  --shadow-diffuse: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+  --shadow-brand: 0 18px 48px -20px var(--brand-glow);
+  --shadow-accent: 0 18px 48px -20px var(--accent-glow);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.6, 0.04, 0.4, 0.96);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur-med: 220ms;
+  --dur-slow: 420ms;
+  --dur-ambient: 6s;
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-pad: clamp(1.2rem, 3vw, 3rem);
+  --topbar-h: 72px;
+
+  color-scheme: dark;
+}
+
+/* ---------- Ambient keyframes (perpetual micro-motion) ---------- */
+@keyframes zapic-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes zapic-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50%      { transform: scale(1.12); opacity: 1; }
+}
+@keyframes zapic-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes zapic-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes zapic-blink {
+  0%, 48%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes zapic-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 var(--brand-glow); }
+  50%      { box-shadow: 0 0 0 10px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+    --dur-slow: 0ms;
+    --dur-ambient: 0s;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

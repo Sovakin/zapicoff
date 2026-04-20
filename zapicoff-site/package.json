@@ -1,0 +1,20 @@
+{
+  "name": "zapicoff-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZapicOFF standalone SaaS: landing + cabinet + API consumed by the Yandex Music mod",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "dev:web": "npm --prefix web run dev",
+    "build:web": "npm --prefix web run build",
+    "migrate": "node server/db/migrate.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "uuid": "^10.0.0"
+  }
+}

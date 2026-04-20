@@ -1,0 +1,29 @@
+node_modules/
+**/node_modules/
+zapicoff-site/data/
+zapicoff-site/web/dist/
+zapicoff-site/tmp/
+tmp/
+*.log
+.DS_Store
+.env
+.env.local
+artifacts/
+
+# Unpacked Yandex Music client (not our code)
+app/
+
+# Legacy — superseded by zapicoff-site/ and mod-runtime-config.js
+mod/
+site-backend/
+
+# Legacy mod storage paths (local to machines, not source)
+mod/track-replacements.json
+mod/uploads/
+mod/site/dist/
+mod/site/node_modules/
+
+# Editor / IDE / agent state
+.idea/
+.vscode/
+.claude/
